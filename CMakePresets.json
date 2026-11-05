@@ -1,0 +1,103 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "default",
+            "displayName": "EigenD (default, 8 jobs)",
+            "description": "Configure the SCons wrapper for a standard target-default build",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "JOBS": "8",
+                "TARGET": "target-default",
+                "VERBOSE": "",
+                "QUIET": "",
+                "SCONS_OPTS": ""
+            }
+        },
+        {
+            "name": "verbose",
+            "displayName": "EigenD (verbose)",
+            "description": "Configure for a verbose SCons build (PI_VERBOSE=1)",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build-verbose",
+            "cacheVariables": {
+                "VERBOSE": "PI_VERBOSE=1"
+            }
+        },
+        {
+            "name": "quiet",
+            "displayName": "EigenD (quiet)",
+            "description": "Configure for a quiet SCons build (-s)",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build-quiet",
+            "cacheVariables": {
+                "QUIET": "-s"
+            }
+        },
+        {
+            "name": "stage",
+            "displayName": "EigenD (stage)",
+            "description": "Configure to build the stage target (target-stage)",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build-stage",
+            "cacheVariables": {
+                "TARGET": "target-stage"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "default",
+            "displayName": "Build EigenD",
+            "configurePreset": "default",
+            "targets": ["eigend-all"]
+        },
+        {
+            "name": "verbose",
+            "displayName": "Build EigenD (verbose)",
+            "configurePreset": "verbose",
+            "targets": ["eigend-all"]
+        },
+        {
+            "name": "quiet",
+            "displayName": "Build EigenD (quiet)",
+            "configurePreset": "quiet",
+            "targets": ["eigend-all"]
+        },
+        {
+            "name": "stage",
+            "displayName": "Build EigenD stage",
+            "configurePreset": "stage",
+            "targets": ["eigend-all"]
+        },
+        {
+            "name": "clean",
+            "displayName": "Clean EigenD",
+            "configurePreset": "default",
+            "targets": ["clean-all"]
+        },
+        {
+            "name": "tags",
+            "displayName": "Generate tags",
+            "configurePreset": "default",
+            "targets": ["tags"]
+        },
+        {
+            "name": "mpkg",
+            "displayName": "Build Mac package",
+            "configurePreset": "default",
+            "targets": ["mpkg"]
+        },
+        {
+            "name": "pkg",
+            "displayName": "Build package",
+            "configurePreset": "default",
+            "targets": ["pkg"]
+        }
+    ]
+}

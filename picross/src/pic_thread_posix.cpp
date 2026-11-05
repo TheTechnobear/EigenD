@@ -383,7 +383,7 @@ void pic_set_core_unlimited()
         printf( "Failed to get core limit" );
     else
         rl.rlim_cur = RLIM_INFINITY;
-        rl.rlim_max = RLIM_INFINITY;
+    rl.rlim_max = RLIM_INFINITY;
 
     if( setrlimit( RLIMIT_CORE, &rl ) != 0 )
         printf( "Failed to set core unlimited" );

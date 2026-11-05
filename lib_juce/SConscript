@@ -92,6 +92,9 @@ if env['IS_MACOSX']:
     # macOS uses .mm extension (Objective-C++)
     juce_files = [f'juce/modules/{mod}/{mod}.mm' for mod in juce_common_modules] + juce_common_files
     juce_env.Append(CCFLAGS=f'-Wno-unused-variable {juce_common_flags} -DHAVE_CORETEXT=1 -include AppConfig.h')
+    # Third-party JUCE/harfbuzz code trips newer clang warnings which -Werror promotes
+    # to errors. -Wno-unknown-warning-option keeps older clang happy with unknown flags.
+    juce_env.Append(CCFLAGS='-Wno-unknown-warning-option -Wno-nontrivial-memcall')
     juce_env.Append(LINKFLAGS='-framework CoreAudio -framework CoreMIDI -framework AudioUnit -framework IOKit')
     juce_env.Append(LINKFLAGS='-framework Cocoa -framework Carbon -framework AppKit -framework QuartzCore')
     juce_env.Append(LINKFLAGS='-framework CoreFoundation -framework CoreAudioKit -framework AudioToolbox')

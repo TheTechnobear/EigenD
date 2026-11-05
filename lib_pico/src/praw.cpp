@@ -56,7 +56,7 @@ struct printer_t: public  pico::active_t::delegate_t
 
 int main(int ac, char **av)
 {
-    const char *usbdev = 0;
+    std::string usbdev;
 
     if(ac==2)
     {
@@ -66,7 +66,7 @@ int main(int ac, char **av)
     {
         try
         {
-            usbdev = pic::usbenumerator_t::find(BCTPICO_USBVENDOR,BCTPICO_USBPRODUCT).c_str();
+            usbdev = pic::usbenumerator_t::find(BCTPICO_USBVENDOR,BCTPICO_USBPRODUCT);
         }
         catch(...)
         {
@@ -76,7 +76,7 @@ int main(int ac, char **av)
     }
 
     printer_t printer;
-    pico::active_t loop(usbdev, &printer);
+    pico::active_t loop(usbdev.c_str(), &printer);
     loop.start();
 
     while(1)

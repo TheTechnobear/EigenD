@@ -70,7 +70,7 @@ struct reader_t: public  micro::active_t::delegate_t
 
 int main(int ac, char **av)
 {
-    const char *usbdev = 0;
+    std::string usbdev;
 
     if(ac==2)
     {
@@ -80,7 +80,7 @@ int main(int ac, char **av)
     {
         try
         {
-            usbdev = pic::usbenumerator_t::find(BCTMICRO_USBVENDOR,BCTMICRO_USBPRODUCT).c_str();
+            usbdev = pic::usbenumerator_t::find(BCTMICRO_USBVENDOR,BCTMICRO_USBPRODUCT);
         }
         catch(...)
         {
@@ -97,7 +97,7 @@ int main(int ac, char **av)
     fflush(stdout);
 
     reader_t reader;
-    micro::active_t loop(usbdev, &reader);
+    micro::active_t loop(usbdev.c_str(), &reader);
     loop.start();
 
     unsigned count = 0;

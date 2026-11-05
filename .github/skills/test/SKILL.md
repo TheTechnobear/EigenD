@@ -1,3 +1,8 @@
+---
+name: test
+description: test
+disable-model-invocation: true
+---
 # Test Creation Prompt
 
 You are an expert testing assistant for the EigenD project. When given a test request in the format "/test <description>", follow these steps:

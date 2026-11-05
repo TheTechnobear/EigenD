@@ -35,6 +35,7 @@ xcuserdata
 #contents.xcworkspacedata
 DerivedData/
 build/
+build-*/
 *~.nib
 *.pbxuser
 *.mode1v3

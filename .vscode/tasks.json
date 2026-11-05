@@ -2,56 +2,96 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "CMake: Configure",
+            "label": "CMake: Configure (Default)",
             "type": "shell",
             "command": "cmake",
             "args": [
-                "-B",
-                "build"
+                "--preset",
+                "default"
             ],
-            "group": "build",
+            "group": "none",
             "presentation": {
                 "echo": true,
-                "reveal": "always",
+                "reveal": "silent",
                 "focus": false,
                 "panel": "shared",
                 "showReuseMessage": true,
                 "clear": false
             },
-            "problemMatcher": "$gcc",
-            "detail": "Configure CMake build system"
+            "problemMatcher": [],
+            "detail": "Configure build/ via CMake preset (8 jobs, target-default)"
         },
         {
-            "label": "CMake: Build All (Single-threaded)",
+            "label": "CMake: Configure (Verbose)",
             "type": "shell",
             "command": "cmake",
             "args": [
-                "--build",
-                "build",
-                "--target",
-                "all"
+                "--preset",
+                "verbose"
             ],
-            "group": "build",
+            "group": "none",
             "presentation": {
                 "echo": true,
-                "reveal": "always",
+                "reveal": "silent",
                 "focus": false,
                 "panel": "shared",
                 "showReuseMessage": true,
                 "clear": false
             },
-            "problemMatcher": "$gcc",
-            "detail": "Build EigenD (single-threaded)"
+            "problemMatcher": [],
+            "detail": "Configure build-verbose/ via CMake preset (PI_VERBOSE=1)"
         },
         {
-            "label": "CMake: Build Parallel",
+            "label": "CMake: Configure (Quiet)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset",
+                "quiet"
+            ],
+            "group": "none",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Configure build-quiet/ via CMake preset (-s)"
+        },
+        {
+            "label": "CMake: Configure (Stage)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset",
+                "stage"
+            ],
+            "group": "none",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Configure build-stage/ via CMake preset (target-stage)"
+        },
+        {
+            "label": "CMake: Build",
             "type": "shell",
             "command": "cmake",
             "args": [
                 "--build",
-                "build",
-                "--target",
-                "parallel"
+                "--preset",
+                "default"
+            ],
+            "dependsOn": [
+                "CMake: Configure (Default)"
             ],
             "group": {
                 "kind": "build",
@@ -66,29 +106,7 @@
                 "clear": false
             },
             "problemMatcher": "$gcc",
-            "detail": "Build EigenD (parallel with 8 jobs)"
-        },
-        {
-            "label": "CMake: Build Single-threaded",
-            "type": "shell",
-            "command": "cmake",
-            "args": [
-                "--build",
-                "build",
-                "--target",
-                "single"
-            ],
-            "group": "build",
-            "presentation": {
-                "echo": true,
-                "reveal": "always",
-                "focus": false,
-                "panel": "shared",
-                "showReuseMessage": true,
-                "clear": false
-            },
-            "problemMatcher": "$gcc",
-            "detail": "Build EigenD (single-threaded)"
+            "detail": "Build EigenD (eigend-all, 8 jobs)"
         },
         {
             "label": "CMake: Build Verbose",
@@ -96,9 +114,11 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "build",
-                "--target",
+                "--preset",
                 "verbose"
+            ],
+            "dependsOn": [
+                "CMake: Configure (Verbose)"
             ],
             "group": "build",
             "presentation": {
@@ -110,7 +130,7 @@
                 "clear": false
             },
             "problemMatcher": "$gcc",
-            "detail": "Build EigenD with verbose output"
+            "detail": "Build EigenD with verbose output (PI_VERBOSE=1)"
         },
         {
             "label": "CMake: Build Quiet",
@@ -118,9 +138,11 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "build",
-                "--target",
+                "--preset",
                 "quiet"
+            ],
+            "dependsOn": [
+                "CMake: Configure (Quiet)"
             ],
             "group": "build",
             "presentation": {
@@ -132,7 +154,7 @@
                 "clear": false
             },
             "problemMatcher": "$gcc",
-            "detail": "Build EigenD with minimal output"
+            "detail": "Build EigenD with minimal output (-s)"
         },
         {
             "label": "CMake: Clean All",
@@ -140,9 +162,11 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "build",
-                "--target",
-                "clean-all"
+                "--preset",
+                "clean"
+            ],
+            "dependsOn": [
+                "CMake: Configure (Default)"
             ],
             "group": "build",
             "presentation": {
@@ -162,9 +186,11 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "build",
-                "--target",
+                "--preset",
                 "tags"
+            ],
+            "dependsOn": [
+                "CMake: Configure (Default)"
             ],
             "group": "build",
             "presentation": {
@@ -184,9 +210,11 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "build",
-                "--target",
+                "--preset",
                 "stage"
+            ],
+            "dependsOn": [
+                "CMake: Configure (Stage)"
             ],
             "group": "build",
             "presentation": {
@@ -206,9 +234,11 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "build",
-                "--target",
+                "--preset",
                 "mpkg"
+            ],
+            "dependsOn": [
+                "CMake: Configure (Default)"
             ],
             "group": "build",
             "presentation": {
@@ -228,9 +258,11 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "build",
-                "--target",
+                "--preset",
                 "pkg"
+            ],
+            "dependsOn": [
+                "CMake: Configure (Default)"
             ],
             "group": "build",
             "presentation": {

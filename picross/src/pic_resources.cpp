@@ -40,7 +40,7 @@
 #define RES_PATH_MAX PATH_MAX
 #endif
 
-#ifdef PI_LINUX
+#ifndef PI_WINDOWS
 #include <unistd.h>
 #endif
 
@@ -565,9 +565,8 @@ struct pic::lockfile_t::impl_t
 
     ~impl_t()
     {
-        //ARMHACK
-        // if(fd_>=0)
-        //     ::close(fd_);
+        if(fd_>=0)
+            ::close(fd_);
     }
 
     bool lock()

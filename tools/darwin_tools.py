@@ -112,21 +112,22 @@ class PiDarwinEnvironment(unix_tools.PiUnixEnvironment):
         # Global resources (ImpulseResponse, Loop, Soundfont) remain at /usr/local/pi
         unix_tools.PiUnixEnvironment.__init__(self,platform,'Applications/Eigenlabs','Library/Eigenlabs',python='/Library/Frameworks/Python.framework/Versions/3.14/bin/python3')
         os_major=uname()[2].split('.')[0]
+        min_version_flag = "-mmacosx-version-min=11.0"
 
         self.Append(LIBS=Split('dl m pthread'))
         print("Using ", platform)
         if platform == 'macosx-x86-64' :
             self.Append(CXXFLAGS=Split('-std=c++17 -Wno-c++11-narrowing -Wno-inconsistent-missing-override -Wno-deprecated-register'))
-            self.Append(CCFLAGS=Split('-arch x86_64  -msse3 -DDEBUG_DATA_ATOMICITY_DISABLED -DPI_PREFIX=\\"$PI_PREFIX\\" -mmacosx-version-min=10.13'))
-            self.Append(LINKFLAGS=Split('-arch x86_64 -framework Accelerate -Wl,-rpath,@executable_path/ -mmacosx-version-min=10.13'))
+            self.Append(CCFLAGS=Split('-arch x86_64  -msse3 -DDEBUG_DATA_ATOMICITY_DISABLED -DPI_PREFIX=\\"$PI_PREFIX\\" ' + min_version_flag))
+            self.Append(LINKFLAGS=Split('-arch x86_64 -framework Accelerate -Wl,-rpath,@executable_path/ ' + min_version_flag))
         elif platform == 'macos-arm64' :
             self.Append(CXXFLAGS=Split('-std=c++17 -stdlib=libc++ -Wno-c++11-narrowing -Wno-inconsistent-missing-override'))
-            self.Append(CCFLAGS=Split('-target arm64-apple-darwin -DDEBUG_DATA_ATOMICITY_DISABLED -DPI_PREFIX=\\"$PI_PREFIX\\" -mmacosx-version-min=10.13'))
-            self.Append(LINKFLAGS=Split('-target arm64-apple-darwin -framework Accelerate -Wl,-rpath,@executable_path/ -mmacosx-version-min=10.13'))
+            self.Append(CCFLAGS=Split('-target arm64-apple-darwin -DDEBUG_DATA_ATOMICITY_DISABLED -DPI_PREFIX=\\"$PI_PREFIX\\" ' + min_version_flag))
+            self.Append(LINKFLAGS=Split('-target arm64-apple-darwin -framework Accelerate -Wl,-rpath,@executable_path/ ' + min_version_flag))
         else:
             self.Append(CXXFLAGS=Split('-std=c++17 -Wno-c++11-narrowing -Wno-inconsistent-missing-override'))
-            self.Append(CCFLAGS=Split('-arch i386  -msse3 -DDEBUG_DATA_ATOMICITY_DISABLED -DPI_PREFIX=\\"$PI_PREFIX\\" -mmacosx-version-min=10.13'))
-            self.Append(LINKFLAGS=Split('-arch i386 -framework Accelerate -Wl,-rpath,@executable_path/ -mmacosx-version-min=10.13'))
+            self.Append(CCFLAGS=Split('-arch i386  -msse3 -DDEBUG_DATA_ATOMICITY_DISABLED -DPI_PREFIX=\\"$PI_PREFIX\\" ' + min_version_flag))
+            self.Append(LINKFLAGS=Split('-arch i386 -framework Accelerate -Wl,-rpath,@executable_path/ ' + min_version_flag))
 
         self.Append(CCFLAGS=Split('-ggdb -Werror -Wall -Wno-empty-body -Wno-deprecated-declarations -Wno-format -Wno-unused-function -Wno-unused-private-field -Wno-c++11-extensions -Os -fmessage-length=0'))
 
